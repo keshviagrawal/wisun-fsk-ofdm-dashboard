@@ -9,6 +9,124 @@ import streamlit as st
 import plotly.express as px
 import plotly.graph_objects as go
 
+def load_theme():
+    st.markdown("""
+    <style>
+
+    /* MAIN APP BACKGROUND - Purple gradient like the reference */
+    .stApp {
+        background: linear-gradient(135deg, #7B68EE 0%, #9B8EF9 50%, #C4B5FD 100%) !important;
+        background-attachment: fixed !important;
+    }
+
+    /* WHITE CARD for main content */
+    .main, .block-container {
+        background: rgba(255, 255, 255, 0.95) !important;
+        padding: 2.5rem !important;
+        border-radius: 24px !important;
+        box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+        margin: 20px auto !important;
+        max-width: 1400px !important;
+    }
+
+    /* TITLES - Purple theme */
+    h1 {
+        color: #6366F1 !important;
+        font-weight: 700 !important;
+        text-align: center !important;
+        font-size: 2.5rem !important;
+        margin-bottom: 0.5rem !important;
+    }
+    
+    h2, h3 {
+        color: #7C3AED !important;
+        font-weight: 700 !important;
+    }
+
+    /* Subtitle/description text */
+    .stMarkdown p {
+        color: #64748B !important;
+    }
+
+    /* KPI BOXES - White cards with purple accents */
+    div[data-testid="metric-container"] {
+        background: white !important;
+        padding: 24px !important;
+        border-radius: 20px !important;
+        border: 2px solid #E0E7FF !important;
+        box-shadow: 0 4px 16px rgba(99, 102, 241, 0.08) !important;
+    }
+
+    /* Metric labels */
+    div[data-testid="metric-container"] label {
+        color: #64748B !important;
+        font-weight: 600 !important;
+        font-size: 0.875rem !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.05em !important;
+    }
+
+    /* Metric values */
+    div[data-testid="metric-container"] [data-testid="stMetricValue"] {
+        color: #6366F1 !important;
+        font-weight: 700 !important;
+        font-size: 2rem !important;
+    }
+
+    /* Plotly charts background */
+    .js-plotly-plot {
+        background: white !important;
+        border-radius: 16px !important;
+        padding: 16px !important;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06) !important;
+    }
+
+    /* Dataframe styling */
+    .stDataFrame {
+        background: white !important;
+        border-radius: 16px !important;
+        overflow: hidden !important;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06) !important;
+    }
+
+    /* Expander styling */
+    .streamlit-expanderHeader {
+        background: white !important;
+        border-radius: 12px !important;
+        border: 1px solid #E0E7FF !important;
+        color: #7C3AED !important;
+        font-weight: 600 !important;
+    }
+
+    /* Success box */
+    .stSuccess {
+        background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%) !important;
+        border-left: 4px solid #10B981 !important;
+        border-radius: 12px !important;
+    }
+
+    /* Warning box */
+    .stWarning {
+        background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%) !important;
+        border-left: 4px solid #F59E0B !important;
+        border-radius: 12px !important;
+    }
+
+    /* Caption text */
+    .stCaption {
+        color: #94A3B8 !important;
+        font-style: italic !important;
+    }
+
+    /* Horizontal rule */
+    hr {
+        border-color: #E0E7FF !important;
+        margin: 2rem 0 !important;
+    }
+
+    </style>
+    """, unsafe_allow_html=True)
+
 # -----------------------------
 # CONFIG
 # -----------------------------
@@ -113,6 +231,8 @@ st.set_page_config(
     page_title="Wi-SUN FSK vs OFDM – Research Street",
     layout="wide",
 )
+
+load_theme()
 
 st.title("Wi-SUN RF Mapping Dashboard – FSK vs OFDM (Research Street)")
 
